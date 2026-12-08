@@ -1,19 +1,25 @@
-﻿List < List<string> > maze = [
+﻿﻿List < List<string> > maze = [
     ["█","█","█","█","█","█","█","█","█"],
-    ["█","@","░","░","░","D","░","░","█"],
+    ["█","@","░","░","░","D","░","C","█"],
     ["█","░","░","K","░","D","░","░","█"],
-    ["█","░","░","░","░","D","░","#","█"],
+    ["█","C","C","C","░","D","░","#","█"],
     ["█","█","█","█","█","█","█","█","█"],
 ];
-(int y, int x, bool hasKey) player = (1,1, false);
+
+(int y, int x, bool hasKey, int coins) player = (1,1, false,0);
 (int y, int x) next = (1,1);
+int allCoins = maze.SelectMany(_ => _).Count(c => c == "C");
 
 for (;;)
 {
     Console.Clear();
     foreach (var y in maze)
     {
-        Console.WriteLine(String.Concat(y));
+        foreach (var x in y)
+        {
+            Console.Write(x);
+        }
+        Console.Write("\n");
     }
 
     next.y = player.y; 
@@ -45,11 +51,22 @@ for (;;)
     else if (nextCell == "#")
     {
         Console.WriteLine("Победа!");
+        int moneyPercent = (int)((double)player.coins / allCoins * 100);
+        Console.WriteLine($"Монет: {player.coins} из {allCoins} ({moneyPercent}%)");
+
         break;
     }
     else if (nextCell == "K")
     {
         player.hasKey = true;
         maze[next.y][next.x] = "░";
+    }
+    else if (nextCell == "C")
+    {
+        player.coins++;
+        maze[player.y][player.x] = "░";
+        maze[next.y][next.x] = "@";
+        player.y = next.y;
+        player.x = next.x;
     }
 }
