@@ -18,12 +18,12 @@ for (;;)
 
     next = player;
 
-    string? key = Console.ReadLine();
+    var key = Console.ReadKey(true).Key;
 
-    if (key == "w") next.y--;
-    else if (key == "s") next.y++;
-    else if (key == "a") next.x--;
-    else if (key == "d") next.x++;
+    if (key == ConsoleKey.W) next.y--;
+    else if (key == ConsoleKey.S) next.y++;
+    else if (key == ConsoleKey.A) next.x--;
+    else if (key == ConsoleKey.D) next.x++;
     else continue;
 
     var nextCell = maze[next.y][next.x];
