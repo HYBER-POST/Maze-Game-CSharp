@@ -1,6 +1,4 @@
-﻿using System.Reflection.Metadata.Ecma335;
-
-List < List<string> > maze = [
+﻿List < List<string> > maze = [
     ["@", "░", "░", "█"],
     ["█", "█", "░", "█"],
     ["█", "░", "░", "█"],
