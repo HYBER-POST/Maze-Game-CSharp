@@ -28,11 +28,19 @@ for (;;)
     else continue;
 
     var nextCell = maze[next.y][next.x];
-    if ((nextCell == "░") || (nextCell == "D" && player.hasKey)) {
+    if (nextCell == "░") {
         maze[player.y][player.x] = "░";
         maze[next.y][next.x] = "@";
         player.y = next.y;
         player.x = next.x;
+    }
+    else if (nextCell == "D" && player.hasKey)
+    {
+        maze[player.y][player.x] = "░";
+        maze[next.y][next.x] = "@";
+        player.y = next.y;
+        player.x = next.x;
+        player.hasKey = false;
     }
     else if (nextCell == "#")
     {
