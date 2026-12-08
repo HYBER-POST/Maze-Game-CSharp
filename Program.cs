@@ -1,12 +1,12 @@
 ﻿List < List<string> > maze = [
-    ["@", "░", "░", "█"],
-    ["█", "█", "░", "█"],
-    ["█", "░", "░", "█"],
-    ["█", "░", "█", "█"],
-    ["█", "#", "█", "█"],
+    ["█","█","█","█","█","█","█","█","█"],
+    ["█","@","░","░","░","D","░","░","█"],
+    ["█","░","░","K","░","D","░","░","█"],
+    ["█","░","░","░","░","D","░","#","█"],
+    ["█","█","█","█","█","█","█","█","█"],
 ];
-(int y, int x) player = (0,0);
-(int y, int x) next = (0,0);
+(int y, int x, bool hasKey) player = (1,1, false);
+(int y, int x) next = (1,1);
 
 for (;;)
 {
@@ -16,7 +16,8 @@ for (;;)
         Console.WriteLine(String.Concat(y));
     }
 
-    next = player;
+    next.y = player.y; 
+    next.x = player.x;
 
     var key = Console.ReadKey(true).Key;
 
@@ -27,7 +28,7 @@ for (;;)
     else continue;
 
     var nextCell = maze[next.y][next.x];
-    if (nextCell == "░") {
+    if ((nextCell == "░") || (nextCell == "D" && player.hasKey)) {
         maze[player.y][player.x] = "░";
         maze[next.y][next.x] = "@";
         player.y = next.y;
@@ -37,5 +38,10 @@ for (;;)
     {
         Console.WriteLine("Победа!");
         break;
+    }
+    else if (nextCell == "K")
+    {
+        player.hasKey = true;
+        maze[next.y][next.x] = "░";
     }
 }
