@@ -10,6 +10,14 @@
 (int y, int x) next = (1,1);
 int allCoins = maze.SelectMany(_ => _).Count(c => c == "C");
 
+void movePlayer()
+{
+    maze[player.y][player.x] = "░";
+    maze[next.y][next.x] = "@";
+    player.y = next.y;
+    player.x = next.x;
+}
+
 for (;;)
 {
     Console.Clear();
@@ -31,21 +39,14 @@ for (;;)
     else if (key == ConsoleKey.S) next.y++;
     else if (key == ConsoleKey.A) next.x--;
     else if (key == ConsoleKey.D) next.x++;
+    else if (key == ConsoleKey.Escape) break;
     else continue;
 
     var nextCell = maze[next.y][next.x];
-    if (nextCell == "░") {
-        maze[player.y][player.x] = "░";
-        maze[next.y][next.x] = "@";
-        player.y = next.y;
-        player.x = next.x;
-    }
+    if (nextCell == "░") movePlayer();
     else if (nextCell == "D" && player.hasKey)
     {
-        maze[player.y][player.x] = "░";
-        maze[next.y][next.x] = "@";
-        player.y = next.y;
-        player.x = next.x;
+        movePlayer();
         player.hasKey = false;
     }
     else if (nextCell == "#")
@@ -64,9 +65,6 @@ for (;;)
     else if (nextCell == "C")
     {
         player.coins++;
-        maze[player.y][player.x] = "░";
-        maze[next.y][next.x] = "@";
-        player.y = next.y;
-        player.x = next.x;
+        movePlayer();
     }
 }
