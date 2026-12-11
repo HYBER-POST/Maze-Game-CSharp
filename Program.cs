@@ -1,19 +1,27 @@
-﻿﻿List < List<string> > maze = [
-    ["█","█","█","█","█","█","█","█","█"],
-    ["█","@","░","░","░","D","░","C","█"],
-    ["█","░","░","K","░","D","░","░","█"],
-    ["█","C","C","C","░","D","░","#","█"],
-    ["█","█","█","█","█","█","█","█","█"],
+﻿﻿const String p = "\x1b[96m@\x1b[0m";
+const String w = "\x1b[90m█\x1b[0m";
+const String k = "\x1b[92mK\x1b[0m";
+const String c = "\x1b[93mC\x1b[0m";
+const String v = "\x1b[90m░\x1b[0m";
+const String d = "\x1b[95mD\x1b[0m";
+const String f = "\x1b[97m#\x1b[0m";
+
+List < List<string> > maze = [
+    [w,w,w,w,w,w,w,w,w],
+    [w,p,v,v,v,d,v,c,w],
+    [w,v,v,k,v,d,v,v,w],
+    [w,c,c,c,v,d,v,f,w],
+    [w,w,w,w,w,w,w,w,w],
 ];
 
 (int y, int x, bool hasKey, int coins) player = (1,1, false,0);
 (int y, int x) next = (1,1);
-int allCoins = maze.SelectMany(_ => _).Count(c => c == "C");
+int allCoins = maze.SelectMany(_ => _).Count(i => i == c);
 
 void movePlayer()
 {
-    maze[player.y][player.x] = "░";
-    maze[next.y][next.x] = "@";
+    maze[player.y][player.x] = v;
+    maze[next.y][next.x] = p;
     player.y = next.y;
     player.x = next.x;
 }
@@ -43,13 +51,13 @@ for (;;)
     else continue;
 
     var nextCell = maze[next.y][next.x];
-    if (nextCell == "░") movePlayer();
-    else if (nextCell == "D" && player.hasKey)
+    if (nextCell == v) movePlayer();
+    else if (nextCell == d && player.hasKey)
     {
         movePlayer();
         player.hasKey = false;
     }
-    else if (nextCell == "#")
+    else if (nextCell == f)
     {
         Console.WriteLine("Победа!");
         int moneyPercent = (int)((double)player.coins / allCoins * 100);
@@ -57,12 +65,12 @@ for (;;)
 
         break;
     }
-    else if (nextCell == "K")
+    else if (nextCell == k)
     {
         player.hasKey = true;
-        maze[next.y][next.x] = "░";
+        maze[next.y][next.x] = v;
     }
-    else if (nextCell == "C")
+    else if (nextCell == c)
     {
         player.coins++;
         movePlayer();
